@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Salary Tracker</title>
+  <meta name="description" content="A free 50/30/20 salary tracker. Your data stays on your own device.">
+  <meta name="theme-color" content="#3d4fd1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Salary Tracker</h1>
+    <div class="month-nav">
+      <button type="button" class="icon" id="prev" aria-label="Previous month">&lsaquo;</button>
+      <span id="month-name" aria-live="polite"></span>
+      <button type="button" class="icon" id="next" aria-label="Next month">&rsaquo;</button>
+    </div>
+  </header>
+
+  <nav aria-label="Sections">
+    <button type="button" data-tab="home">🏠<span>Home</span></button>
+    <button type="button" data-tab="add">➕<span>Add</span></button>
+    <button type="button" data-tab="goals">🎯<span>Goals</span></button>
+    <button type="button" data-tab="history">📊<span>History</span></button>
+  </nav>
+
+  <main>
+    <p id="notice" role="alert" hidden></p>
+    <p id="toast" role="status" hidden></p>
+
+    <section id="home" class="page">
+      <div class="hero">
+        <div id="hero"></div>
+        <details id="salary-box">
+          <summary id="salary-summary">Set salary</summary>
+          <form id="salary-form" class="row">
+            <input type="number" id="salary" min="0" step="0.01" inputmode="decimal" aria-label="Monthly salary" placeholder="Monthly salary" required>
+            <button type="submit">Save</button>
+          </form>
+        </details>
+      </div>
+      <p id="verdict" class="verdict"></p>
+      <div class="card"><h2>Your 50 / 30 / 20 plan</h2><div id="buckets"></div></div>
+      <div class="card" id="wishes-card"><h2>⏳ Waiting list</h2><div id="wishes"></div></div>
+      <div class="card" id="review-card"><h2>🤔 Was it worth it?</h2><div id="review"></div></div>
+      <div class="card"><h2>Where your money went</h2><div id="donut"></div></div>
+    </section>
+
+    <section id="add" class="page" hidden>
+      <form id="expense-form" class="card">
+        <h2 id="form-title">Add expense</h2>
+        <label>What was it?
+          <input type="text" id="note" maxlength="120" placeholder="e.g. bus fare, pizza, electricity bill" autocomplete="off">
+        </label>
+        <label>Amount
+          <input type="number" id="amount" class="big" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+        </label>
+        <p id="work-time" class="hint" hidden></p>
+        <p id="guess" class="hint" role="status"></p>
+        <fieldset>
+          <legend>Category</legend>
+          <div id="categories" class="chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Counts as</legend>
+          <div id="bucket-choice" class="segmented"></div>
+        </fieldset>
+        <p id="regret-hint" class="verdict warning" role="status" hidden></p>
+        <label>Date
+          <input type="date" id="date" required>
+        </label>
+        <div class="row">
+          <button type="submit" class="primary grow" id="submit">Save expense</button>
+          <button type="button" id="park" hidden>⏳ Wait 24h</button>
+          <button type="button" id="cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="goals" class="page" hidden>
+      <div class="card"><h2>Your goal</h2><div id="goal"></div></div>
+      <div id="plan"></div>
+      <details class="card" id="goal-edit">
+        <summary>Set or change goal</summary>
+        <form id="goal-form">
+          <label>Type of goal<select id="goal-kind"></select></label>
+          <label>Name<input type="text" id="goal-name" maxlength="60" required></label>
+          <label>Target amount<input type="number" id="goal-target" min="1" step="0.01" inputmode="decimal" required></label>
+          <label>Already saved for it<input type="number" id="goal-start" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+          <label>I want it by (optional)<input type="month" id="goal-by"></label>
+          <button type="submit" class="primary">Save goal</button>
+        </form>
+      </details>
+    </section>
+
+    <section id="history" class="page" hidden>
+      <div class="card"><h2>Last 6 months</h2><div id="trend"></div></div>
+      <div class="card"><h2>Spending by category</h2><div id="by-category"></div></div>
+      <div class="card"><h2>Entries this month</h2><div id="list"></div></div>
+      <div class="card">
+        <h2>Settings and backup</h2>
+        <label>Currency
+          <select id="currency">
+            <option>LKR</option><option>USD</option><option>EUR</option><option>GBP</option>
+            <option>INR</option><option>AUD</option><option>CAD</option><option>AED</option>
+          </select>
+        </label>
+        <p class="muted">Your data stays in this browser only. Clearing browser data deletes it, so download a backup now and then.</p>
+        <div class="row">
+          <button type="button" id="export">Download backup</button>
+          <button type="button" id="import">Restore backup</button>
+          <input type="file" id="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" role="tooltip" hidden></div>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

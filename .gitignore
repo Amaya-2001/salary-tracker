@@ -1,0 +1,3 @@
+# Backup files hold personal salary and spending data. Never publish them.
+salary-backup-*.json
+.claude/
